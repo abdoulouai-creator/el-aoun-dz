@@ -1029,3 +1029,334 @@ body {
     print-color-adjust: exact;
   }
 }
+
+/* ==========================================================================
+   العون الذكي v2 — أنماط الترقية الشاملة (قطاعات، قوائم تحقق، تبريد، حاسبة تواريخ، A4)
+   ========================================================================== */
+
+.version-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Mode Switcher */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px;
+  margin-bottom: 14px;
+}
+
+.mode-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-btn.active {
+  background: var(--emerald);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Activity Checklist */
+.checklist-card {
+  border: 1.5px solid var(--emerald-border);
+  background: var(--emerald-light);
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.checklist-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: right;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.checklist-item-btn:hover {
+  border-color: var(--emerald);
+  transform: translateY(-1px);
+}
+
+.checklist-item-arrow {
+  color: var(--emerald);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* Speculation Red Warning Badge */
+.speculation-banner {
+  background: var(--danger-bg);
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.law-code-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--info-bg);
+  color: var(--info);
+  border: 1px solid var(--info-border);
+}
+
+.law-code-badge.law-21-15 {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.law-code-badge.law-09-03 {
+  background: var(--emerald-light);
+  color: var(--emerald);
+  border-color: var(--emerald-border);
+}
+
+.law-code-badge.law-04-02 {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning-border);
+}
+
+.law-code-badge.law-18-05 {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border-color: #d8b4fe;
+}
+
+html[data-theme="dark"] .law-code-badge.law-18-05 {
+  background: #2e1065;
+  color: #d8b4fe;
+  border-color: #6b21a8;
+}
+
+/* Date Calculators */
+.date-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.date-calc-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.date-calc-box label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--slate);
+  margin-bottom: 6px;
+}
+
+.date-calc-result {
+  margin-top: 8px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Prominent Camera Disclaimer */
+.disclaimer-prominent {
+  background: var(--warning-bg);
+  border: 1.5px solid var(--warning-border);
+  color: var(--warning);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.setup-mini-guide {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* Nav Badge */
+.nav-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -5px;
+  left: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+/* Backup Bar */
+.backup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px dashed var(--border);
+  margin-bottom: 12px;
+}
+
+.toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Large Modal (Temperature Checker) */
+.modal-box-lg {
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.ref-table th,
+.ref-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.ref-table th {
+  background: var(--surface-alt);
+  font-weight: 800;
+  color: var(--slate);
+}
+
+.chip-soft {
+  background: var(--surface-alt);
+  font-size: 0.8rem;
+}
+
+/* Official A4 Print Enhancements */
+.print-violations-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.84rem;
+}
+
+.print-violations-table th,
+.print-violations-table td {
+  border: 1px solid #94a3b8;
+  padding: 6px 8px;
+  text-align: right;
+  vertical-align: top;
+}
+
+.print-violations-table th {
+  background: #eef2f6;
+  font-weight: 800;
+}
+
+.print-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed #94a3b8;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 680px) {
+  .mode-switch {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .print-violations-table th {
+    background: #eef2f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,17 +1,22 @@
 /**
- * sw.js — Service Worker لتطبيق «العون الذكي» (Offline-First)
- * استراتيجية Cache-First لجميع ملفات التطبيق وقاعدة البيانات data/laws.json
- * لضمان العمل الفوري 100% بدون إنترنت بعد أول زيارة.
+ * sw.js — Service Worker لتطبيق «العون الذكي» v2 (Offline-First)
+ * استراتيجية Cache-First لجميع الملفات وجميع ملفات القوانين data/*.json
+ * مع مسح الكاش القديم تلقائياً في حدث activate.
  */
 
-const CACHE_NAME = 'el-aoun-dz-v1.0.0';
+const CACHE_NAME = 'el-aoun-v2';
 
-const APP_ASSETS = [
+const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
-  './data/laws.json',
+  './data/law_09_03.json',
+  './data/law_04_02.json',
+  './data/law_04_08.json',
+  './data/law_21_15.json',
+  './data/law_18_05.json',
+  './data/sectors.json',
   './js/db.js',
   './js/classifier.js',
   './js/camera.js',
@@ -23,7 +28,7 @@ const APP_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
   );
   self.skipWaiting();
 });
@@ -47,12 +52,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // لا نخزن طلبات الذكاء البصري الخارجية (Puter.js أو نقاط النهاية الأونلاين) في الكاش المحلي
+  // لا نخزن طلبات التحليل البصري الخارجية في الكاش المحلي
   if (url.origin !== self.location.origin) {
     return;
   }
 
-  // استراتيجية Cache-First مع تجاهل Query Strings (مثل ?fbclid= أو ?utm_)
+  // استراتيجية Cache-First لضمان العمل الكامل في وضع الطيران دون شاشة فارغة
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) {

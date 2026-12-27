@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F5132" />
-  <meta name="description" content="العون الذكي — تطبيق ويب تقدمي أوفلاين لأعوان الرقابة وقمع الغش في الجزائر للتكييف القانوني السريع وفق القانون 09-03 وتعديلاته 2015 و2018." />
-  <title>العون الذكي — التكييف القانوني الميداني (القانون 09-03)</title>
+  <meta name="description" content="العون الذكي v2 — تطبيق ويب تقدمي أوفلاين شامل لأعوان الرقابة وقمع الغش في الجزائر (ق 09-03، ق 04-02، ق 04-08، ق 21-15، ق 18-05، المرسوم 17-140)." />
+  <title>العون الذكي v2 — التكييف القانوني الميداني الشامل (الجزائر)</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -13,21 +13,25 @@
 </head>
 <body>
   <!-- Top Header -->
-  <header class="app-header">
+  <header class="app-header no-print">
     <div class="header-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">⚖️</div>
         <div>
-          <h1 class="brand-title">العون الذكي</h1>
-          <p class="brand-sub">قمع الغش وحماية المستهلك • ق 09-03 المُحيّن (2015 / 2018)</p>
+          <h1 class="brand-title">العون الذكي <span class="version-pill">v2</span></h1>
+          <p class="brand-sub">الرقابة التجارية وقمع الغش • 09-03 • 04-02 • 04-08 • 21-15 • 18-05</p>
         </div>
       </div>
 
       <div class="header-tools">
         <div id="connectivityPill" class="status-pill" role="status" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="connectivityText">وضع أوفلاين جاهز</span>
+          <span id="connectivityText">أوفلاين جاهز</span>
         </div>
+        <button id="tempToolBtn" class="icon-btn" type="button" title="فاحص سلسلة التبريد (المرسوم 17-140)">
+          <span aria-hidden="true">🌡️</span>
+          <span>التبريد</span>
+        </button>
         <button id="pinSettingsBtn" class="icon-btn" type="button" title="قفل الأرشيف برمز PIN">
           <span id="pinBtnIcon" aria-hidden="true">🔓</span>
           <span>PIN</span>
@@ -41,39 +45,70 @@
 
   <!-- Main Workspace -->
   <main class="app-main">
-    <!-- ==================== TAB 1: التكييف الذكي + حاسبة العود ==================== -->
+    <!-- ==================== TAB 1: التكييف الذكي + قوائم التحقق + الحاسبة ==================== -->
     <section id="tab-wizard" class="tab-panel">
       <div class="section-header">
         <div>
-          <h2 class="section-title">معالج التكييف القانوني الذكي</h2>
-          <p class="section-desc">يعمل 100% بدون إنترنت استناداً حصرياً إلى قاعدة البيانات الموثّقة (26 حالة ميدانية).</p>
+          <h2 class="section-title">التكييف القانوني الميداني الشامل</h2>
+          <p id="wizardStatsDesc" class="section-desc">يعمل 100% بدون إنترنت • 10 قطاعات تجارية • 5 قوانين موثّقة.</p>
         </div>
-        <button id="wizardResetBtn" class="btn btn-secondary btn-sm" type="button" hidden>↺ اختيار قطاع آخر</button>
+        <div class="btn-row">
+          <button id="openTempCheckerInlineBtn" class="btn btn-outline-emerald btn-sm" type="button">🌡️ فاحص سلسلة التبريد</button>
+          <button id="wizardResetBtn" class="btn btn-secondary btn-sm" type="button" hidden>↺ الرجوع للقطاعات</button>
+        </div>
       </div>
 
-      <!-- Sector selection -->
+      <!-- Dual Mode Switcher -->
+      <div class="mode-switch" role="tablist" aria-label="مسار التكييف">
+        <button id="modeBySectorBtn" class="mode-btn active" type="button" role="tab" aria-selected="true">
+          🏪 حسب القطاع والنشاط (10 قطاعات)
+        </button>
+        <button id="modeByNatureBtn" class="mode-btn" type="button" role="tab" aria-selected="false">
+          ⚡ تكييف مباشر حسب طبيعة المخالفة
+        </button>
+      </div>
+
+      <!-- Path A: 10 Commercial Sectors Grid -->
       <div id="wizardSectorsContainer" class="sector-grid"></div>
 
-      <!-- Decision tree question card -->
-      <div id="wizardQuestionCard" class="card" hidden>
-        <div class="wizard-breadcrumb">
-          <strong id="wizardSectorLabel"></strong>
-          <button id="wizardBackBtn" class="btn btn-secondary btn-sm" type="button">→ رجوع خطوة</button>
+      <!-- Path B: Direct Classification Categories -->
+      <div id="wizardDirectContainer" class="sector-grid" hidden></div>
+
+      <!-- Selected Sector / Direct Category Detail View (Activity Checklist + Violations List) -->
+      <div id="wizardDetailView" hidden>
+        <div class="card card-alt" style="margin-bottom: 12px;">
+          <div class="wizard-breadcrumb">
+            <div>
+              <strong id="wizardActiveTitle" style="font-size: 1.05rem;"></strong>
+              <p id="wizardActiveSubtitle" class="section-desc" style="margin-top: 2px;"></p>
+            </div>
+            <button id="wizardBackToListBtn" class="btn btn-secondary btn-sm" type="button">→ رجوع</button>
+          </div>
         </div>
-        <h3 id="wizardQuestionText" class="wizard-question"></h3>
-        <p id="wizardQuestionHint" class="wizard-hint"></p>
-        <div id="wizardOptionsList" class="option-list"></div>
+
+        <!-- Activity Checklist Card (shown for Sector path) -->
+        <div id="activityChecklistCard" class="card checklist-card" hidden>
+          <h3 class="section-title" style="font-size: 1rem; margin-bottom: 4px;">✅ نقاط المراقبة الإجبارية لهذا النشاط</h3>
+          <p class="section-desc" style="margin-bottom: 10px;">انقر مباشرة على أي نقطة مخالفة ميدانياً للانتقال الفوري إلى تكييفها القانوني:</p>
+          <div id="activityChecklistItems" class="checklist-grid"></div>
+        </div>
+
+        <!-- Violations in Selected Sector / Category -->
+        <div id="sectorViolationsCard" class="card">
+          <h3 class="section-title" style="font-size: 1rem; margin-bottom: 10px;">📋 المخالفات الميدانية المرتبطة</h3>
+          <div id="sectorViolationsList" class="option-list"></div>
+        </div>
       </div>
 
-      <!-- Result Legal Card -->
+      <!-- Selected Violation Legal Card -->
       <div id="wizardResultContainer" hidden></div>
 
-      <!-- Recidivism, Settlement Fine & Deadlines Calculator -->
-      <div class="card">
+      <!-- Recidivism, Settlement Fine & Real Date/Deadlines Calculator -->
+      <div class="card" id="calculatorCard">
         <div class="section-header" style="margin-bottom: 10px;">
           <div>
-            <h3 class="section-title" style="font-size: 1.04rem;">حاسبة حالة العود، غرامة الصلح والآجال القانونية</h3>
-            <p class="section-desc">فعّل أي شرط متحقق ميدانياً لمعرفة أثره الفوري على أهلية غرامة الصلح والمتابعة القضائية.</p>
+            <h3 class="section-title" style="font-size: 1.04rem;">🧮 حاسبة غرامة الصلح، حالة العود، والتواريخ القانونية</h3>
+            <p id="calcLinkedViolationLabel" class="section-desc">مرتبطة تلقائياً بالمخالفة المختارة وبعدد المخالفات في بطاقة المعاينة.</p>
           </div>
         </div>
 
@@ -84,7 +119,7 @@
           </label>
           <label class="toggle-item">
             <input type="checkbox" id="flagMultiple" />
-            <span>تعدد المخالفات المعايَنة ضد نفس المتدخل (مانع للصلح — المادة 86)</span>
+            <span>تعدد المخالفات المعايَنة ضد نفس المتدخل (يُفعّل تلقائياً عند إضافة أكثر من مخالفة — المادة 86)</span>
           </label>
           <label class="toggle-item">
             <input type="checkbox" id="flagHarm" />
@@ -94,34 +129,62 @@
 
         <div id="recidivismOutput"></div>
 
+        <!-- Real Date Calculators -->
+        <div class="date-calc-grid">
+          <div class="date-calc-box">
+            <label for="prevPenaltyEndDateInput">📅 فاحص مهلة العود (5 سنوات — المادة 85):</label>
+            <input id="prevPenaltyEndDateInput" class="input" type="date" />
+            <div id="recidivismDateResult" class="date-calc-result">أدخل تاريخ انقضاء العقوبة السابقة للتحقق من بقاء المخالف داخل مهلة 5 سنوات.</div>
+          </div>
+
+          <div class="date-calc-box">
+            <label for="inspectionDateCalcInput">⏱️ حاسبة نهاية الآجال من تاريخ المعاينة:</label>
+            <input id="inspectionDateCalcInput" class="input" type="date" />
+            <div id="deadlinesDateResult" class="date-calc-result"></div>
+          </div>
+        </div>
+
         <div id="deadlinesGrid" class="deadline-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: البحث الفوري الذكي ==================== -->
+    <!-- ==================== TAB 2: البحث الفوري الذكي (5 قوانين) ==================== -->
     <section id="tab-search" class="tab-panel" hidden>
       <div class="section-header">
         <div>
           <h2 class="section-title">البحث الفوري الذكي (أوفلاين)</h2>
-          <p class="section-desc">يبحث في المخالفات والمواد القانونية مع توحيد الحروف العربية ودعم المصطلحات الميدانية.</p>
+          <p class="section-desc">يبحث في جميع المخالفات والمواد عبر القوانين الخمسة مع توحيد الحروف العربية.</p>
         </div>
       </div>
 
       <div class="card">
-        <div class="field" style="margin-bottom: 6px;">
+        <div class="field" style="margin-bottom: 8px;">
           <label for="searchInput">اكتب وصف المخالفة، رقم المادة، أو مصطلحاً ميدانياً:</label>
-          <input id="searchInput" class="input" type="search" placeholder="مثال: باتيسري بايت، لادات، مقلد، وسم بالعربية، تبريد، غلق، مداومة..." autocomplete="off" />
+          <input id="searchInput" class="input" type="search" placeholder="مثال: إشهار الأسعار، فوترة، مضاربة، صولد، باتيسري بايت، سجل تجاري، تجارة إلكترونية..." autocomplete="off" />
         </div>
+
+        <div class="chip-row" id="searchLawFilterChips" style="margin-bottom: 10px;">
+          <button class="chip active" type="button" data-law="all">الكل (5 قوانين)</button>
+          <button class="chip" type="button" data-law="09-03">ق 09-03</button>
+          <button class="chip" type="button" data-law="04-02">ق 04-02</button>
+          <button class="chip" type="button" data-law="04-08">ق 04-08</button>
+          <button class="chip" type="button" data-law="21-15">ق 21-15</button>
+          <button class="chip" type="button" data-law="18-05">ق 18-05</button>
+        </div>
+
         <div class="chip-row" id="quickSearchChips">
-          <button class="chip" type="button" data-query="باتيسري">باتيسري</button>
-          <button class="chip" type="button" data-query="بايت">بايت</button>
-          <button class="chip" type="button" data-query="لادات">لادات / صلاحية</button>
-          <button class="chip" type="button" data-query="مقلد">مقلّد</button>
-          <button class="chip" type="button" data-query="وسم">وسم بالعربية</button>
-          <button class="chip" type="button" data-query="تبريد">سلسلة التبريد</button>
-          <button class="chip" type="button" data-query="غلق">غلق إداري</button>
-          <button class="chip" type="button" data-query="مداومة">مداومة</button>
-          <button class="chip" type="button" data-query="عدول">حق العدول</button>
+          <button class="chip chip-soft" type="button" data-query="اشهار الاسعار">إشهار الأسعار</button>
+          <button class="chip chip-soft" type="button" data-query="فوترة">فوترة</button>
+          <button class="chip chip-soft" type="button" data-query="سجل تجاري">سجل تجاري</button>
+          <button class="chip chip-soft" type="button" data-query="نشاط مقنن">نشاط مقنّن</button>
+          <button class="chip chip-soft" type="button" data-query="مضاربة">مضاربة</button>
+          <button class="chip chip-soft" type="button" data-query="صولد">تخفيض / صولد</button>
+          <button class="chip chip-soft" type="button" data-query="ضمان">ضمان</button>
+          <button class="chip chip-soft" type="button" data-query="باتيسري بايت">باتيسري / بايت</button>
+          <button class="chip chip-soft" type="button" data-query="سلسلة التبريد">سلسلة التبريد</button>
+          <button class="chip chip-soft" type="button" data-query="تجارة الكترونية">تجارة إلكترونية</button>
+          <button class="chip chip-soft" type="button" data-query="مقلد">مقلّد</button>
+          <button class="chip chip-soft" type="button" data-query="مداومة">مداومة</button>
         </div>
       </div>
 
@@ -139,6 +202,9 @@
         </div>
       </div>
 
+      <!-- Fixed Permanent Legal Disclaimer Banner (Always Visible Before & After Capture) -->
+      <div class="disclaimer-fixed disclaimer-prominent" id="cameraMainDisclaimer" role="alert"></div>
+
       <div class="card">
         <div class="camera-actions">
           <label class="btn btn-primary btn-block" for="cameraCaptureInput">
@@ -151,19 +217,20 @@
         <input id="cameraCaptureInput" type="file" accept="image/*" capture="environment" hidden />
         <input id="galleryPickInput" type="file" accept="image/*" hidden />
 
-        <div class="disclaimer-fixed" id="cameraMainDisclaimer"></div>
-
-        <details style="margin-top: 10px;">
-          <summary style="cursor: pointer; font-weight: 700; font-size: 0.86rem; color: var(--slate);">
-            ⚙️ إعداد اختياري لنقطة التحليل البصري (أونلاين فقط)
+        <details style="margin-top: 12px;" open>
+          <summary style="cursor: pointer; font-weight: 800; font-size: 0.88rem; color: var(--slate);">
+            ⚙️ إعداد نقطة التحليل البصري الخاصة (موصى به — أونلاين فقط)
           </summary>
           <div style="margin-top: 10px;">
-            <p class="section-desc" style="margin-bottom: 8px;">
-              افتراضياً يتم تحميل Puter.js عند الطلب فقط عند توفر الإنترنت. يمكنك أيضاً ربط نقطة نهاية خاصة بك (مثلاً Cloudflare Worker) لتركها فارغة للوضع الافتراضي.
-            </p>
-            <div class="btn-row">
-              <input id="aiEndpointInput" class="input" type="url" placeholder="https://your-worker.workers.dev/vision (اختياري)" style="flex: 1; min-width: 220px;" />
-              <button id="saveEndpointBtn" class="btn btn-secondary btn-sm" type="button">حفظ الإعداد</button>
+            <div class="setup-mini-guide">
+              <strong>طريقة الإعداد في 3 خطوات:</strong>
+              1) أنشئ Cloudflare Worker يستقبل <code>POST { image, prompt }</code> ويمرّرها إلى Gemini Vision API بمفتاحك السري.
+              2) الصق رابط الـ Worker أدناه واضغط «حفظ الإعداد».
+              3) أو اتركها فارغة لاستخدام الوضع الاحتياطي (Puter.js عند الطلب).
+            </div>
+            <div class="btn-row" style="margin-top: 8px;">
+              <input id="aiEndpointInput" class="input" type="url" placeholder="https://your-worker.workers.dev/vision — أو اتركها فارغة لاستخدام الوضع الاحتياطي" style="flex: 1; min-width: 220px;" />
+              <button id="saveEndpointBtn" class="btn btn-primary btn-sm" type="button">حفظ الإعداد</button>
             </div>
           </div>
         </details>
@@ -179,31 +246,61 @@
       <div id="photosGrid" class="photo-grid"></div>
     </section>
 
-    <!-- ==================== TAB 4: بطاقة المعاينة والأرشيف المحلي ==================== -->
+    <!-- ==================== TAB 4: بطاقة المعاينة الرسمية (A4) والأرشيف ==================== -->
     <section id="tab-inspections" class="tab-panel" hidden>
       <div class="section-header no-print">
         <div>
-          <h2 class="section-title">مولّد بطاقة المعاينة والطباعة (A4)</h2>
-          <p class="section-desc">حفظ محلي بالكامل في جهازك (IndexedDB) مع دعم الطباعة A4 والنسخ الفوري وقفل PIN.</p>
+          <h2 class="section-title">بطاقة المعاينة الرسمية (A4) والأرشيف المحلي</h2>
+          <p class="section-desc">حفظ محلي في جهازك (IndexedDB) • طباعة A4 رسمية • نسخ احتياطي JSON • قفل SHA-256.</p>
         </div>
       </div>
 
-      <!-- Form Card -->
+      <!-- Official Inspection Form Card -->
       <div id="inspections-form-card" class="card no-print">
         <div class="grid-2">
           <div class="field">
-            <label for="shopNameInput">اسم المحل / المتدخل التجاري</label>
-            <input id="shopNameInput" class="input" type="text" placeholder="مثال: محل مرطبات النخيل" />
+            <label for="inspectionNumberInput">رقم المعاينة (تلقائي)</label>
+            <input id="inspectionNumberInput" class="input" type="text" readonly />
           </div>
           <div class="field">
             <label for="activityInput">طبيعة النشاط التجاري</label>
-            <input id="activityInput" class="input" type="text" placeholder="مثال: صناعة وبيع المرطبات والحلويات" />
+            <input id="activityInput" class="input" type="text" placeholder="يُملأ تلقائياً من القطاع أو يُكتب يدوياً" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="shopNameInput">اسم ولقب التاجر / التسمية التجارية</label>
+            <input id="shopNameInput" class="input" type="text" placeholder="مثال: سوبيرات الأمل / بن علي محمد" />
+          </div>
+          <div class="field">
+            <label for="managerNameInput">اسم وصفة المسيّر / الحاضر أثناء المعاينة</label>
+            <input id="managerNameInput" class="input" type="text" placeholder="مثال: كريم بن علي (مسيّر المحل)" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="rcNumberInput">رقم السجل التجاري (RC) — اختياري</label>
+            <input id="rcNumberInput" class="input" type="text" placeholder="مثال: 16/00-1234567A20" dir="ltr" style="text-align: right;" />
+          </div>
+          <div class="field">
+            <label for="nifNumberInput">الرقم الجبائي (NIF) — اختياري</label>
+            <input id="nifNumberInput" class="input" type="text" placeholder="مثال: 000016123456789" dir="ltr" style="text-align: right;" />
           </div>
         </div>
 
         <div class="field">
           <label for="addressInput">العنوان الكامل / البلدية / الولاية</label>
-          <input id="addressInput" class="input" type="text" placeholder="مثال: شارع الاستقلال، بلدية الجزائر الوسطى" />
+          <input id="addressInput" class="input" type="text" placeholder="مثال: شارع الاستقلال، بلدية الجزائر الوسطى، ولاية الجزائر" />
+        </div>
+
+        <div class="field">
+          <label for="teamMembersInput">أسماء ورتب أعوان الفرقة المعاينة</label>
+          <div class="btn-row">
+            <input id="teamMembersInput" class="input" type="text" placeholder="مثال: مفتش رئيسي لقمع الغش (...)، محقق رئيسي للمنافسة (...)" style="flex: 1; min-width: 220px;" />
+            <button id="saveDefaultTeamBtn" class="btn btn-secondary btn-sm" type="button" title="حفظ أسماء الفرقة لتُملأ تلقائياً كل يوم">💾 حفظ افتراضياً</button>
+          </div>
         </div>
 
         <div class="field">
@@ -218,7 +315,7 @@
 
         <div class="field">
           <label for="measureTakenInput">التدبير التحفظي أو الإجراء المتخذ ميدانياً</label>
-          <input id="measureTakenInput" class="input" type="text" placeholder="مثال: حجز وإتلاف فوري / سحب مؤقت لمدة 7 أيام عمل / إعذار..." />
+          <input id="measureTakenInput" class="input" type="text" placeholder="مثال: حجز وإتلاف فوري / سحب مؤقت 7 أيام عمل / اقتراح غلق إداري..." />
         </div>
 
         <div class="field">
@@ -234,51 +331,78 @@
         <div class="btn-row">
           <button id="saveInspectionBtn" class="btn btn-primary" type="button">💾 حفظ في الأرشيف المحلي</button>
           <button id="copyInspectionBtn" class="btn btn-secondary" type="button">📋 نسخ النص</button>
-          <button id="printInspectionBtn" class="btn btn-outline-emerald" type="button">🖨️ طباعة / حفظ PDF (A4)</button>
-          <button id="clearFormBtn" class="btn btn-secondary btn-sm" type="button">مسح النموذج</button>
+          <button id="printInspectionBtn" class="btn btn-outline-emerald" type="button">🖨️ طباعة / PDF (A4)</button>
+          <button id="clearFormBtn" class="btn btn-secondary btn-sm" type="button">بطاقة جديدة</button>
         </div>
       </div>
 
       <!-- Live A4 Print Preview Sheet -->
       <div id="printPreviewSheet" class="print-preview-sheet"></div>
 
-      <!-- Local Archive Card (PIN Protected if enabled) -->
+      <!-- Local Archive + JSON Backup/Restore Card -->
       <div id="inspections-archive-card" class="card no-print" style="margin-top: 14px;">
         <div class="section-header" style="margin-bottom: 10px;">
           <div>
-            <h3 class="section-title" style="font-size: 1.04rem;">الأرشيف المحلي للمعاينات</h3>
-            <p class="section-desc">تُحفظ المعاينات على هاتفك فقط ولا تُرفع لأي خادم خارجي.</p>
+            <h3 class="section-title" style="font-size: 1.04rem;">الأرشيف المحلي والنسخ الاحتياطي</h3>
+            <p class="section-desc">تُحفظ البيانات على هاتفك فقط. يمكنك تصدير نسخة احتياطية JSON لحمايتها عند تغيير الهاتف.</p>
           </div>
           <button id="lockArchiveNowBtn" class="btn btn-secondary btn-sm" type="button" hidden>🔒 قفل الأرشيف الآن</button>
         </div>
 
+        <!-- Backup & Restore Controls -->
+        <div class="backup-bar">
+          <label class="toggle-inline">
+            <input type="checkbox" id="backupIncludePhotos" />
+            <span>تضمين الصور في النسخة الاحتياطية (حجم أكبر)</span>
+          </label>
+          <div class="btn-row">
+            <button id="exportBackupBtn" class="btn btn-outline-emerald btn-sm" type="button">⬇️ تصدير نسخة احتياطية (JSON)</button>
+            <label class="btn btn-secondary btn-sm" for="importBackupInput" style="cursor: pointer;">⬆️ استعادة نسخة احتياطية</label>
+            <input id="importBackupInput" type="file" accept="application/json,.json" hidden />
+          </div>
+        </div>
+
         <div id="archiveLockedBanner" class="alert alert-warning" hidden>
-          <p style="margin: 0 0 8px; font-weight: 800;">🔒 الأرشيف محمي برمز سري (PIN من 4 أرقام).</p>
-          <button id="unlockArchiveBtn" class="btn btn-primary btn-sm" type="button">فتح الأرشيف بالرمز السري</button>
+          <p style="margin: 0 0 8px; font-weight: 800;">🔒 الأرشيف محمي بقفل خصوصية محلي (رمز PIN مشفّر بـ SHA-256).</p>
+          <div class="btn-row">
+            <button id="unlockArchiveBtn" class="btn btn-primary btn-sm" type="button">فتح الأرشيف بالرمز السري</button>
+            <button id="forgotPinBannerBtn" class="btn btn-danger btn-sm" type="button">نسيت الرمز؟ إعادة ضبط القفل</button>
+          </div>
         </div>
 
         <div id="inspectionsArchiveList"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 5: المرجع القانوني المُحيّن ==================== -->
+    <!-- ==================== TAB 5: المرجع القانوني الشامل (5 قوانين) ==================== -->
     <section id="tab-laws" class="tab-panel" hidden>
       <div class="section-header">
         <div>
-          <h2 class="section-title">المرجع القانوني المُحيّن (09-03 / 2015 / 2018)</h2>
-          <p class="section-desc">مواد القانون 09-03 مدمجة مع الأمر 15-01 (2015)، القانون 18-09 (2018)، والقانون 18-08 للمداومة.</p>
+          <h2 class="section-title">المرجع القانوني الجزائري الشامل</h2>
+          <p class="section-desc">النصوص الموثّقة للقوانين الخمسة المنظمة للرقابة التجارية وقمع الغش وحماية المستهلك.</p>
         </div>
       </div>
 
       <div class="card">
-        <div class="chip-row" id="lawFilterChips">
-          <button class="chip active" type="button" data-filter="all">جميع المواد</button>
-          <button class="chip" type="button" data-filter="amended_2018">معدّلة 2018</button>
-          <button class="chip" type="button" data-filter="inserted_2018">مُدرجة 2018</button>
-          <button class="chip" type="button" data-filter="repealed_2018">ملغاة (المادة 60)</button>
-          <button class="chip" type="button" data-filter="amended_2015">أمر 15-01 (2015)</button>
-          <button class="chip" type="button" data-filter="law_18_08">قانون 18-08 (المداومة)</button>
-          <button class="chip" type="button" data-filter="original">النص الأصلي 2009</button>
+        <div style="font-size: 0.82rem; font-weight: 800; color: var(--slate-muted); margin-bottom: 6px;">تصفية حسب النص القانوني:</div>
+        <div class="chip-row" id="lawCodeFilterChips" style="margin-bottom: 10px;">
+          <button class="chip active" type="button" data-law="all">الكل</button>
+          <button class="chip" type="button" data-law="09-03">ق 09-03 (قمع الغش)</button>
+          <button class="chip" type="button" data-law="04-02">ق 04-02 (الممارسات التجارية)</button>
+          <button class="chip" type="button" data-law="04-08">ق 04-08 (الأنشطة والمداومة)</button>
+          <button class="chip" type="button" data-law="21-15">ق 21-15 (المضاربة)</button>
+          <button class="chip" type="button" data-law="18-05">ق 18-05 (التجارة الإلكترونية)</button>
+        </div>
+
+        <div style="font-size: 0.82rem; font-weight: 800; color: var(--slate-muted); margin-bottom: 6px;">تصفية حسب حالة المادة / التعديل:</div>
+        <div class="chip-row" id="lawStatusFilterChips">
+          <button class="chip active" type="button" data-status="all">جميع الحالات</button>
+          <button class="chip" type="button" data-status="amended_2018">معدّلة 2018 (ق 18-09)</button>
+          <button class="chip" type="button" data-status="inserted_2018">مُدرجة 2018</button>
+          <button class="chip" type="button" data-status="repealed_2018">ملغاة (المادة 60)</button>
+          <button class="chip" type="button" data-status="amended_2015">أمر 15-01 (2015)</button>
+          <button class="chip" type="button" data-status="amended_2010">معدّلة ق 10-06</button>
+          <button class="chip" type="button" data-status="law_18_08">معدّلة ق 18-08</button>
         </div>
       </div>
 
@@ -287,7 +411,7 @@
   </main>
 
   <!-- One-Handed Bottom Mobile Navigation -->
-  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <nav class="bottom-nav no-print" aria-label="التنقل الرئيسي">
     <button class="nav-item active" type="button" data-tab="wizard">
       <span class="nav-icon" aria-hidden="true">⚖️</span>
       <span>التكييف</span>
@@ -301,7 +425,7 @@
       <span>الكاميرا</span>
     </button>
     <button class="nav-item" type="button" data-tab="inspections">
-      <span class="nav-icon" aria-hidden="true">📋</span>
+      <span class="nav-icon" aria-hidden="true">📋<span id="navInspectionsBadge" class="nav-badge" hidden>0</span></span>
       <span>المعاينات</span>
     </button>
     <button class="nav-item" type="button" data-tab="laws">
@@ -310,17 +434,50 @@
     </button>
   </nav>
 
-  <!-- PIN Lock Modal -->
-  <div id="pinModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <!-- Cold Chain Temperature Checker Modal (Decree 17-140) -->
+  <div id="tempModal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="tempModalTitle">
+    <div class="modal-box modal-box-lg">
+      <div class="wizard-breadcrumb" style="margin-bottom: 10px;">
+        <div>
+          <h3 id="tempModalTitle" style="margin: 0; font-size: 1.08rem;">🌡️ فاحص سلسلة التبريد الميداني (المرسوم التنفيذي 17-140)</h3>
+          <p class="section-desc">أدخل قراءة المحرار الميداني للتحقق الفوري من المطابقة الحرارية.</p>
+        </div>
+        <button id="tempModalCloseBtn" class="btn btn-secondary btn-sm" type="button">✕ إغلاق</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="tempCategorySelect">نوع المادة الغذائية:</label>
+          <select id="tempCategorySelect" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="tempReadingInput">قراءة المحرار الميداني (°C):</label>
+          <input id="tempReadingInput" class="input" type="number" step="0.1" placeholder="مثال: 9.5 أو -12" dir="ltr" style="text-align: right;" />
+        </div>
+      </div>
+
+      <div id="tempCheckVerdict" style="margin-bottom: 14px;"></div>
+
+      <h4 style="margin: 0 0 8px; font-size: 0.94rem; color: var(--slate);">الجدول المرجعي القانوني لدرجات حرارة الحفظ (المرسوم 17-140):</h4>
+      <div id="tempReferenceTableWrap" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- PIN Lock Modal (SHA-256 + Forgot PIN Wipe Reset) -->
+  <div id="pinModal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="modal-box">
       <h3 id="pinModalTitle" style="margin: 0 0 6px;">إعداد قفل الأرشيف (PIN)</h3>
-      <p id="pinModalDesc" class="section-desc" style="margin-bottom: 12px;"></p>
+      <p id="pinModalDesc" class="section-desc" style="margin-bottom: 8px;"></p>
+      <p class="section-desc" style="font-size: 0.78rem; margin-bottom: 12px; color: var(--info);">
+        ℹ️ ملاحظة: هذا قفل خصوصية للعرض المحلي على جهازك، ويُخزَّن الرمز بصيغة بصمة مشفّرة (SHA-256) فقط.
+      </p>
       <div class="field">
         <label for="pinInput">أدخل الرمز السري (4 أرقام):</label>
         <input id="pinInput" class="input pin-input" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="••••" autocomplete="off" />
       </div>
       <div id="pinErrorMsg" class="alert alert-danger" hidden></div>
-      <div class="btn-row" style="justify-content: flex-end;">
+      <div class="btn-row" style="justify-content: flex-end; margin-top: 8px;">
+        <button id="pinResetWipeBtn" class="btn btn-danger btn-sm" type="button" hidden>نسيت الرمز؟ إعادة ضبط ومسح الأرشيف</button>
         <button id="pinDisableBtn" class="btn btn-danger btn-sm" type="button" hidden>إلغاء القفل</button>
         <button id="pinCancelBtn" class="btn btn-secondary btn-sm" type="button">إغلاق</button>
         <button id="pinConfirmBtn" class="btn btn-primary btn-sm" type="button">تأكيد</button>
@@ -329,7 +486,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <div id="toast" class="toast no-print" hidden role="status" aria-live="polite"></div>
 
   <script type="module" src="js/app.js"></script>
 </body>

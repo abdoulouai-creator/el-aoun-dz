@@ -1,0 +1,757 @@
+{
+  "version": "2.0.0",
+  "decrees": {
+    "tempDecree": "المرسوم التنفيذي رقم 17-140 المؤرخ في 11 أبريل 2017 يحدد شروط النظافة والنظافة الصحية أثناء عملية وضع المواد الغذائية للاستهلاك البشري",
+    "labelDecree": "المرسوم التنفيذي رقم 13-378 المؤرخ في 9 نوفمبر 2013 يحدد الشروط والكيفيات المتعلقة بإعلام المستهلك (الوسم بالعربية)"
+  },
+  "deadlines": [
+    {
+      "id": "temp_withdrawal",
+      "title": "السحب المؤقت للتحري والمطابقة",
+      "duration": "7 أيام عمل كحد أقصى",
+      "days": 7,
+      "businessDays": true,
+      "article": "المادة 59 من القانون 09-03",
+      "note": "يُرفع السحب المؤقت تلقائياً بانتهاء أجل 7 أيام عمل (دون احتساب الجمعة والسبت) إذا لم تثبت عدم المطابقة أو الخطورة."
+    },
+    {
+      "id": "admin_closure",
+      "title": "الغلق الإداري المؤقت (قمع الغش)",
+      "duration": "مدة أقصاها 15 يوماً قابلة للتجديد",
+      "days": 15,
+      "businessDays": false,
+      "article": "المادة 65 من القانون 09-03 المعدّلة 2018",
+      "note": "يُقرر في حالات الإخلال الجسيم بشروط النظافة أو سلامة الأغذية أو عدم الامتثال للإعذار."
+    },
+    {
+      "id": "recidivism_period",
+      "title": "مهلة احتساب حالة العود",
+      "duration": "5 سنوات تلي انقضاء العقوبة السابقة",
+      "years": 5,
+      "article": "المادة 85 من القانون 09-03 المعدّلة 2018",
+      "note": "يُعدّ في حالة عود كل متدخل يرتكب مخالفة جديدة مرتبطة بنشاطه خلال 5 سنوات من انقضاء العقوبة السابقة، وتُستبعد غرامة الصلح وجوباً."
+    },
+    {
+      "id": "admin_closure_0402",
+      "title": "الغلق الإداري (الممارسات التجارية)",
+      "duration": "مدة أقصاها 30 يوماً",
+      "days": 30,
+      "businessDays": false,
+      "article": "المادة 46 من القانون 04-02 المعدّلة 10-06",
+      "note": "يُقرر من طرف الوالي بناءً على اقتراح مدير التجارة في حالات عدم الفوترة أو الأسعار غير الشرعية أو الممارسات التدليسية."
+    },
+    {
+      "id": "admin_closure_duty",
+      "title": "الغلق الإداري لمخالفة المداومة",
+      "duration": "30 يوماً (قانون 18-08)",
+      "days": 30,
+      "businessDays": false,
+      "article": "المادة 41 مكرر من القانون 04-08 المعدّلة 18-08",
+      "note": "يُطبق عند عدم احترام برنامج المداومة أو عدم استئناف النشاط بعد الأعياد والعطل الرسمية."
+    },
+    {
+      "id": "ecom_settlement_45",
+      "title": "مهلة دفع غرامة الصلح (التجارة الإلكترونية)",
+      "duration": "45 يوماً من تاريخ التبليغ",
+      "days": 45,
+      "businessDays": false,
+      "article": "المادة 47 من القانون 18-05",
+      "note": "في حال قبول غرامة الصلح يتم تخفيض 10% من الحد الأدنى، وعند عدم الدفع خلال 45 يوماً يُحال المحضر للقضاء."
+    }
+  ],
+  "temperatureReference": [
+    {
+      "id": "temp_pastries",
+      "category": "المرطبات والحلويات بالكريمة (باتيسري)",
+      "legalRange": "0°م إلى +4°م",
+      "mode": "max",
+      "minAllowed": 0,
+      "maxAllowed": 4,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "pastry_cold_chain",
+      "note": "يجب حفظ المرطبات ذات الأساس الكريمي أو البيض في واجهات مبردة مجهزة بمحرار مرئي."
+    },
+    {
+      "id": "temp_minced_meat",
+      "category": "اللحوم المفرومة والمحضّرة (الكفتة والمرقاز)",
+      "legalRange": "0°م إلى +2°م",
+      "mode": "max",
+      "minAllowed": 0,
+      "maxAllowed": 2,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "meat_preground_unhygienic",
+      "note": "اللحم المفروم شديد الحساسية للبكتيريا ويجب ألا يُفرم مسبقاً إلا عند الطلب أو يُحفظ عند ≤ +2°م."
+    },
+    {
+      "id": "temp_fresh_meat",
+      "category": "اللحوم الحمراء الطازجة (قصابة)",
+      "legalRange": "0°م إلى +4°م (حتى +7°م للذبائح الكبرى)",
+      "mode": "max",
+      "minAllowed": 0,
+      "maxAllowed": 4,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "meat_cold_chain_break",
+      "note": "القطع المعروضة بالتجزئة تُحفظ بين 0° و+4°م مع وجود الختم البيطري."
+    },
+    {
+      "id": "temp_poultry",
+      "category": "الدواجن واللحوم البيضاء",
+      "legalRange": "0°م إلى +4°م",
+      "mode": "max",
+      "minAllowed": 0,
+      "maxAllowed": 4,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "fish_poultry_spoiled",
+      "note": "يُمنع عرض الدواجن خارج التبريد أو في درجات حرارة محيطة."
+    },
+    {
+      "id": "temp_fish",
+      "category": "الأسماك ومنتجات الصيد البحري الطازجة",
+      "legalRange": "0°م إلى +2°م (على الثلج الذائب)",
+      "mode": "max",
+      "minAllowed": 0,
+      "maxAllowed": 2,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "fish_poultry_spoiled",
+      "note": "يجب عرض الأسماك الطازجة مغطاة برقائق الثلج الغذائي النظيف عند درجة قريبة من 0°م."
+    },
+    {
+      "id": "temp_dairy",
+      "category": "الحليب المبستر، الياغورت، والأجبان الطازجة",
+      "legalRange": "+4°م إلى +6°م",
+      "mode": "max",
+      "minAllowed": 0,
+      "maxAllowed": 6,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "dairy_cold_chain_breach",
+      "note": "تجاوز +6°م يؤدي إلى تخمر الحليب وتكاثر الجراثيم."
+    },
+    {
+      "id": "temp_frozen",
+      "category": "المواد المجمدة والمثلجات (Surgelés / Congelés)",
+      "legalRange": "≤ -18°م (ثابتة ومستمرة)",
+      "mode": "max",
+      "minAllowed": -40,
+      "maxAllowed": -18,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "frozen_food_refreezing_break",
+      "note": "يُمنع منعاً باتاً إعادة تجميد أي مادة بعد ذوبانها."
+    },
+    {
+      "id": "temp_hot_meals",
+      "category": "الوجبات الساخنة الجاهزة للاستهلاك (مطاعم)",
+      "legalRange": "≥ +63°م (أثناء العرض الساخن)",
+      "mode": "min",
+      "minAllowed": 63,
+      "maxAllowed": 120,
+      "decreeRef": "المرسوم التنفيذي 17-140",
+      "violationId": "restaurant_frying_oil_hygiene",
+      "note": "ترك الوجبات المطبوخة في المنطقة الحرارية الخطرة (+10°م إلى +60°م) يسبب التسممات الغذائية."
+    }
+  ],
+  "sectors": [
+    {
+      "id": "food_retail_wholesale",
+      "icon": "🛒",
+      "title": "المواد الغذائية العامة، التجزئة والجملة",
+      "subtitle": "محلات البقالة، السوبيرات، المساحات الكبرى، مخازن الجملة والمستوردون",
+      "defaultActivity": "تجارة المواد الغذائية العامة (تجزئة / جملة)",
+      "checklist": [
+        {
+          "label": "توفر السجل التجاري ومطابقة رمز النشاط",
+          "violationId": "no_commercial_register_fixed"
+        },
+        {
+          "label": "إشهار الأسعار بشكل ظاهر على جميع السلع",
+          "violationId": "price_display_missing_retail"
+        },
+        {
+          "label": "احترام الأسعار المقننة والمسقفة (حليب، زيت، سكر، سميد)",
+          "violationId": "illegal_regulated_prices"
+        },
+        {
+          "label": "حيازة فواتير الشراء والبيع المطابقة (جملة/توزيع)",
+          "violationId": "no_invoicing_wholesale"
+        },
+        {
+          "label": "مراقبة تواريخ الصلاحية (DLC/DLUO) وسلامة المعلبات",
+          "violationId": "food_expired_sale"
+        },
+        {
+          "label": "توفر الوسم الإجباري باللغة العربية (مرسوم 13-378)",
+          "violationId": "labeling_no_arabic"
+        },
+        {
+          "label": "تخزين المياه والمشروبات بعيداً عن أشعة الشمس",
+          "violationId": "grocery_water_sun_exposure"
+        },
+        {
+          "label": "التحقق من عدم إخفاء سلع أساسية للمضاربة (ق 21-15)",
+          "violationId": "speculation_basic_goods_hoarding"
+        }
+      ],
+      "violationIds": [
+        "food_expired_sale",
+        "food_swollen_cans",
+        "food_dluo_altered",
+        "food_additives_nonconform",
+        "grocery_expired_baby_formula",
+        "grocery_water_sun_exposure",
+        "labeling_no_arabic",
+        "labeling_incomplete",
+        "fraud_weight_scale",
+        "fraud_nature_origin",
+        "border_conditional_breach",
+        "price_display_missing_retail",
+        "no_invoicing_wholesale",
+        "nonconform_invoice",
+        "illegal_regulated_prices",
+        "refusal_of_sale",
+        "conditional_tied_sale",
+        "fraudulent_commercial_practices_fake_invoices",
+        "no_commercial_register_fixed",
+        "activity_not_in_register",
+        "speculation_basic_goods_hoarding"
+      ]
+    },
+    {
+      "id": "perishables_catering",
+      "icon": "🥩",
+      "title": "الأغذية سريعة التلف، المخابز والإطعام",
+      "subtitle": "المخابز، المرطبات، القصابة، الدواجن، الأسماك، الألبان، المقاهي والمطاعم",
+      "defaultActivity": "إطعام / مخبزة / مرطبات / قصابة",
+      "checklist": [
+        {
+          "label": "سلامة المرطبات والحلويات (لا منتوج بايت أو متغير الرائحة)",
+          "violationId": "pastry_spoiled"
+        },
+        {
+          "label": "احترام سلسلة التبريد (مرطبات ≤4°م، لحوم ≤4°م، أسماك ≤2°م)",
+          "violationId": "pastry_cold_chain"
+        },
+        {
+          "label": "توفر الختم البيطري ومصدر اللحوم وعدم الفرم المسبق",
+          "violationId": "meat_no_vet_stamp"
+        },
+        {
+          "label": "نظافة المحل والمطبخ وجودة زيوت القلي",
+          "violationId": "restaurant_frying_oil_hygiene"
+        },
+        {
+          "label": "عدم إعادة تجميد المواد المجمدة (-18°م)",
+          "violationId": "frozen_food_refreezing_break"
+        },
+        {
+          "label": "وزن الخبز القانوني وحمايته من التلوث",
+          "violationId": "bakery_bread_weight_hygiene"
+        },
+        {
+          "label": "إشهار قائمة الأسعار والتعريفات للزبائن",
+          "violationId": "tariff_display_missing_services"
+        },
+        {
+          "label": "احترام المداومة خلال الأعياد والعطل الرسمية",
+          "violationId": "holiday_duty_breach"
+        }
+      ],
+      "violationIds": [
+        "pastry_spoiled",
+        "pastry_stale_sold_fresh",
+        "pastry_cold_chain",
+        "pastry_sensory_change",
+        "pastry_no_date",
+        "pastry_microbio_doubt",
+        "meat_cold_chain_break",
+        "meat_no_vet_stamp",
+        "meat_preground_unhygienic",
+        "meat_illegal_slaughter_origin",
+        "dairy_cold_chain_breach",
+        "fish_poultry_spoiled",
+        "frozen_food_refreezing_break",
+        "restaurant_frying_oil_hygiene",
+        "bakery_bread_weight_hygiene",
+        "hygiene_premises_severe",
+        "hygiene_transport_unrefrigerated",
+        "tariff_display_missing_services",
+        "holiday_duty_breach"
+      ]
+    },
+    {
+      "id": "appliances_electronics",
+      "icon": "📱",
+      "title": "الكهرومنزلية، الإلكترونيات والهواتف",
+      "subtitle": "بيع التجهيزات الكهرومنزلية، الهواتف النقالة، الإعلام الآلي وملحقاتها",
+      "defaultActivity": "تجارة الأجهزة الكهرومنزلية والإلكترونيات والهواتف",
+      "checklist": [
+        {
+          "label": "تسليم شهادة الضمان القانونية مكتوبة ومختومة",
+          "violationId": "warranty_refusal"
+        },
+        {
+          "label": "توفر خدمة ما بعد البيع وقطع الغيار",
+          "violationId": "after_sales_breach"
+        },
+        {
+          "label": "المطابقة التقنية ومعايير الأمن الكهربائي (مدافئ، شواحن)",
+          "violationId": "appliance_electrical_safety"
+        },
+        {
+          "label": "توفر دليل الاستعمال والوسم باللغة العربية",
+          "violationId": "appliance_no_arabic_manual"
+        },
+        {
+          "label": "احترام حق المستهلك في التجربة والعدول",
+          "violationId": "withdrawal_right_refusal"
+        },
+        {
+          "label": "عدم بيع أجهزة مستعملة أو مجددة على أنها جديدة",
+          "violationId": "appliance_used_sold_as_new"
+        },
+        {
+          "label": "إشهار الأسعار وتسليم الفاتورة القانونية",
+          "violationId": "price_display_missing_retail"
+        }
+      ],
+      "violationIds": [
+        "warranty_refusal",
+        "after_sales_breach",
+        "withdrawal_right_refusal",
+        "appliance_electrical_safety",
+        "appliance_no_arabic_manual",
+        "appliance_used_sold_as_new",
+        "tech_specs_violation",
+        "price_display_missing_retail",
+        "no_invoicing_wholesale",
+        "nonconform_invoice",
+        "abusive_contract_clauses",
+        "no_commercial_register_fixed"
+      ]
+    },
+    {
+      "id": "clothing_textiles",
+      "icon": "👕",
+      "title": "الملابس، الأحذية والمنسوجات",
+      "subtitle": "محلات الألبسة الجاهزة، الأحذية، الأفرشة، والمنسوجات بالجملة والتجزئة",
+      "defaultActivity": "تجارة الملابس والأحذية والمنسوجات",
+      "checklist": [
+        {
+          "label": "إشهار الأسعار بوضوح على كل قطعة أو واجهة",
+          "violationId": "price_display_missing_retail"
+        },
+        {
+          "label": "توفر وسم المكونات النسيجية والمقاس وبلد المنشأ بالعربية",
+          "violationId": "textile_missing_composition_label"
+        },
+        {
+          "label": "التحقق من رخصة البيع بالتخفيض (الصولد) والأسعار المرجعية",
+          "violationId": "unauthorized_sales_promotion_solde"
+        },
+        {
+          "label": "خلو السلع من التقليد أو تزوير العلامات التجارية",
+          "violationId": "counterfeit_product"
+        },
+        {
+          "label": "عدم تغيير بطاقات المنشأ أو الخداع في نوع القماش",
+          "violationId": "clothing_origin_fraud"
+        },
+        {
+          "label": "فواتير الشراء والسجل التجاري المطابق",
+          "violationId": "no_invoicing_wholesale"
+        }
+      ],
+      "violationIds": [
+        "textile_missing_composition_label",
+        "unauthorized_sales_promotion_solde",
+        "counterfeit_product",
+        "clothing_origin_fraud",
+        "misleading_advertising_unfair",
+        "price_display_missing_retail",
+        "labeling_no_arabic",
+        "no_invoicing_wholesale",
+        "no_commercial_register_fixed"
+      ]
+    },
+    {
+      "id": "cosmetics_cleaning",
+      "icon": "🧴",
+      "title": "مستحضرات التجميل، العطور ومواد التنظيف",
+      "subtitle": "محلات الكوسميتيك، العطور، مواد التنظيف المنزلية والمنظفات الكيميائية",
+      "defaultActivity": "تجارة مستحضرات التجميل والعطور ومواد التنظيف",
+      "checklist": [
+        {
+          "label": "التحقق من تاريخ الصلاحية وسلامة التركيبة",
+          "violationId": "cosmetics_expired_or_unlabeled"
+        },
+        {
+          "label": "توفر الوسم بالعربية ورقم الحصة والتحذيرات الأمنية",
+          "violationId": "labeling_no_arabic"
+        },
+        {
+          "label": "خلو المستحضرات من التقليد أو المواد المحظورة السامة",
+          "violationId": "cosmetics_harmful_banned_substances"
+        },
+        {
+          "label": "منع بيع المنظفات والعطور المعبأة عشوائياً دون وسم",
+          "violationId": "cosmetics_repackaged_unlicensed"
+        },
+        {
+          "label": "إشهار الأسعار وفواتير التموين المطابقة",
+          "violationId": "price_display_missing_retail"
+        }
+      ],
+      "violationIds": [
+        "cosmetics_expired_or_unlabeled",
+        "cosmetics_harmful_banned_substances",
+        "cosmetics_repackaged_unlicensed",
+        "counterfeit_product",
+        "labeling_no_arabic",
+        "price_display_missing_retail",
+        "no_invoicing_wholesale",
+        "no_commercial_register_fixed"
+      ]
+    },
+    {
+      "id": "auto_parts_building",
+      "icon": "🔧",
+      "title": "قطع الغيار، السيارات، مواد البناء والخردوات",
+      "subtitle": "بيع قطع غيار المركبات، الزيوت، مواد البناء، الإسمنت، الحديد والخردوات",
+      "defaultActivity": "تجارة قطع الغيار / مواد البناء والخردوات",
+      "checklist": [
+        {
+          "label": "مطابقة قطع الغيار الأمنية ومواد البناء وعدم تقليدها",
+          "violationId": "autoparts_nonconform_safety"
+        },
+        {
+          "label": "التحقق من وزن وكمية مواد البناء (إسمنت، رمل، طلاء)",
+          "violationId": "building_materials_weight_volume_fraud"
+        },
+        {
+          "label": "احترام هوامش الربح والأسعار المقننة (الإسمنت)",
+          "violationId": "illegal_regulated_prices"
+        },
+        {
+          "label": "إلزامية الفوترة القانونية في الجملة والتجزئة المهنية",
+          "violationId": "no_invoicing_wholesale"
+        },
+        {
+          "label": "منح شهادة الضمان لقطع الغيار والتجهيزات",
+          "violationId": "autoparts_warranty_refusal"
+        },
+        {
+          "label": "إشهار الأسعار وتوفر السجل التجاري",
+          "violationId": "price_display_missing_retail"
+        }
+      ],
+      "violationIds": [
+        "autoparts_nonconform_safety",
+        "building_materials_weight_volume_fraud",
+        "autoparts_warranty_refusal",
+        "counterfeit_product",
+        "tech_specs_violation",
+        "illegal_regulated_prices",
+        "no_invoicing_wholesale",
+        "nonconform_invoice",
+        "price_display_missing_retail",
+        "speculation_general_goods_hoarding"
+      ]
+    },
+    {
+      "id": "regulated_services",
+      "icon": "🏢",
+      "title": "الأنشطة المقننة، الخدمات والورشات",
+      "subtitle": "الحلاقة، تصليح المركبات، الوكالات العقارية والسياحية، المدارس الخاصة والفنادق",
+      "defaultActivity": "تأدية خدمات / نشاط مقنّن",
+      "checklist": [
+        {
+          "label": "حيازة الرخصة أو الاعتماد المسبق قبل الشروع الفعلي (م25 ق 18-08)",
+          "violationId": "regulated_activity_no_license"
+        },
+        {
+          "label": "توفر السجل التجاري وتحيين بياناته والإشهار القانوني",
+          "violationId": "no_commercial_register_fixed"
+        },
+        {
+          "label": "إشهار قائمة تعريفات الخدمات بشكل واضح للزبائن",
+          "violationId": "tariff_display_missing_services"
+        },
+        {
+          "label": "احترام شروط النظافة والتعقيم (حلاقة، فنادق، حمامات)",
+          "violationId": "service_hygiene_barber_hotel"
+        },
+        {
+          "label": "مطابقة الخدمة المؤداة وعدم فرض شروط تعسفية بالعقد",
+          "violationId": "abusive_contract_clauses"
+        },
+        {
+          "label": "منح الضمان على خدمات تصليح المركبات والأجهزة",
+          "violationId": "autoparts_warranty_refusal"
+        }
+      ],
+      "violationIds": [
+        "regulated_activity_no_license",
+        "no_commercial_register_fixed",
+        "activity_not_in_register",
+        "register_not_modified_no_legal_pub",
+        "tariff_display_missing_services",
+        "service_hygiene_barber_hotel",
+        "service_nonconform_quality_agency_school",
+        "abusive_contract_clauses",
+        "autoparts_warranty_refusal",
+        "obstruction_of_control_agents"
+      ]
+    },
+    {
+      "id": "ecommerce_delivery",
+      "icon": "💻",
+      "title": "التجارة الإلكترونية، البيع عن بُعد والتوصيل",
+      "subtitle": "المتاجر الإلكترونية، صفحات البيع عبر الإنترنت، ومؤسسات التوصيل",
+      "defaultActivity": "التجارة الإلكترونية والبيع عن بُعد",
+      "checklist": [
+        {
+          "label": "القيد في السجل التجاري وامتلاك موقع مستضاف بالجزائر (.com.dz)",
+          "violationId": "ecom_no_register_or_dz_hosting"
+        },
+        {
+          "label": "عدم عرض سلع محظورة إلكترونياً (أدوية، تبغ، سلع مقلّدة)",
+          "violationId": "ecom_prohibited_goods_sale"
+        },
+        {
+          "label": "نشر البيانات الإلزامية (السعر الشامل، تكلفة وآجال التوصيل، الهوية)",
+          "violationId": "ecom_missing_mandatory_info"
+        },
+        {
+          "label": "تسليم الفاتورة الإلكترونية أو الورقية واحترام حق الإرجاع/العدول",
+          "violationId": "ecom_no_invoice_or_return_refusal"
+        },
+        {
+          "label": "خلو الإعلانات الرقمية من الإشهار الكاذب أو الشروط التعسفية",
+          "violationId": "misleading_advertising_unfair"
+        }
+      ],
+      "violationIds": [
+        "ecom_no_register_or_dz_hosting",
+        "ecom_prohibited_goods_sale",
+        "ecom_missing_mandatory_info",
+        "ecom_no_invoice_or_return_refusal",
+        "withdrawal_right_refusal",
+        "misleading_advertising_unfair",
+        "abusive_contract_clauses",
+        "speculation_false_news_market_disruption"
+      ]
+    },
+    {
+      "id": "markets_mobile",
+      "icon": "🚚",
+      "title": "الأسواق، البيع المتنقل والأنشطة الموسمية",
+      "subtitle": "الباعة المتنقلون، أسواق الجملة والتجزئة، الموزعون، والأسواق الموسمية",
+      "defaultActivity": "تجارة متنقلة / بيع بالأسواق",
+      "checklist": [
+        {
+          "label": "حيازة سجل تجاري لنشاط غير قار (متنقل)",
+          "violationId": "no_commercial_register_mobile"
+        },
+        {
+          "label": "حيازة فواتير المصدر للموزعين وباعة الجملة المتنقلين",
+          "violationId": "no_invoicing_wholesale"
+        },
+        {
+          "label": "إشهار الأسعار على الطاولات والسلع المعروضة",
+          "violationId": "price_display_missing_retail"
+        },
+        {
+          "label": "احترام شروط العرض النظيف وعدم عرض الأغذية على الأرض والشمس",
+          "violationId": "market_uncovered_food_display"
+        },
+        {
+          "label": "التبريد القانوني لمركبات نقل الأغذية سريعة التلف",
+          "violationId": "hygiene_transport_unrefrigerated"
+        }
+      ],
+      "violationIds": [
+        "no_commercial_register_mobile",
+        "market_uncovered_food_display",
+        "hygiene_transport_unrefrigerated",
+        "grocery_water_sun_exposure",
+        "fish_poultry_spoiled",
+        "meat_illegal_slaughter_origin",
+        "price_display_missing_retail",
+        "no_invoicing_wholesale",
+        "nonconform_invoice"
+      ]
+    },
+    {
+      "id": "duty_speculation",
+      "icon": "🚨",
+      "title": "المداومة، الأعياد الرسمية والمضاربة غير المشروعة",
+      "subtitle": "مراقبة المداومة بعد الأعياد، مكافحة تخزين وإخفاء السلع الأساسية، ومعارضة الرقابة",
+      "defaultActivity": "مراقبة المداومة / مكافحة المضاربة",
+      "checklist": [
+        {
+          "label": "التحقق من فتح المحل المسخّر خلال أيام العيد والعطل الرسمية",
+          "violationId": "holiday_duty_breach"
+        },
+        {
+          "label": "استئناف النشاط التجاري العادي مباشرة بعد انتهاء العطلة",
+          "violationId": "post_holiday_non_resumption"
+        },
+        {
+          "label": "تفتيش المخازن للتأكد من عدم تخزين/إخفاء سلع أساسية (ق 21-15)",
+          "violationId": "speculation_basic_goods_hoarding"
+        },
+        {
+          "label": "رصد التخزين غير المشروع لسلع أخرى لإحداث الندرة",
+          "violationId": "speculation_general_goods_hoarding"
+        },
+        {
+          "label": "رصد ترويج أخبار كاذبة لإحداث اضطراب في السوق",
+          "violationId": "speculation_false_news_market_disruption"
+        },
+        {
+          "label": "توثيق أي معارضة أو عرقلة لمهام أعوان الرقابة",
+          "violationId": "obstruction_of_control_agents"
+        }
+      ],
+      "violationIds": [
+        "speculation_basic_goods_hoarding",
+        "speculation_general_goods_hoarding",
+        "speculation_false_news_market_disruption",
+        "speculation_crisis_organized_group",
+        "holiday_duty_breach",
+        "post_holiday_non_resumption",
+        "obstruction_of_control_agents"
+      ]
+    }
+  ],
+  "directCategories": [
+    {
+      "id": "cat_safety_spoiled",
+      "icon": "☣️",
+      "title": "السلامة الغذائية، الصلاحية والفساد",
+      "desc": "منتوجات منتهية الصلاحية، فاسدة، معلبات منتفخة، أو غير مطابقة للسلامة (ق 09-03)",
+      "violationIds": [
+        "pastry_spoiled",
+        "pastry_stale_sold_fresh",
+        "pastry_sensory_change",
+        "pastry_no_date",
+        "pastry_microbio_doubt",
+        "food_expired_sale",
+        "food_swollen_cans",
+        "food_dluo_altered",
+        "food_additives_nonconform",
+        "grocery_expired_baby_formula",
+        "fish_poultry_spoiled",
+        "meat_no_vet_stamp",
+        "meat_illegal_slaughter_origin",
+        "cosmetics_expired_or_unlabeled",
+        "cosmetics_harmful_banned_substances"
+      ]
+    },
+    {
+      "id": "cat_cold_hygiene",
+      "icon": "❄️",
+      "title": "سلسلة التبريد، التخزين والنظافة الصحية",
+      "desc": "مخالفة درجات حرارة المرسوم 17-140، انعدام النظافة، والنقل غير المبرد",
+      "violationIds": [
+        "pastry_cold_chain",
+        "meat_cold_chain_break",
+        "meat_preground_unhygienic",
+        "dairy_cold_chain_breach",
+        "frozen_food_refreezing_break",
+        "restaurant_frying_oil_hygiene",
+        "hygiene_premises_severe",
+        "hygiene_transport_unrefrigerated",
+        "grocery_water_sun_exposure",
+        "market_uncovered_food_display",
+        "service_hygiene_barber_hotel"
+      ]
+    },
+    {
+      "id": "cat_labeling_fraud",
+      "icon": "🏷️",
+      "title": "الوسم بالعربية، الخداع والتقليد والمطابقة",
+      "desc": "غياب الوسم بالعربية (13-378)، التقليد، الخداع في الوزن والمنشأ، والأمن الكهربائي",
+      "violationIds": [
+        "labeling_no_arabic",
+        "labeling_incomplete",
+        "textile_missing_composition_label",
+        "appliance_no_arabic_manual",
+        "cosmetics_repackaged_unlicensed",
+        "counterfeit_product",
+        "fraud_weight_scale",
+        "fraud_nature_origin",
+        "bakery_bread_weight_hygiene",
+        "appliance_used_sold_as_new",
+        "clothing_origin_fraud",
+        "building_materials_weight_volume_fraud",
+        "tech_specs_violation",
+        "appliance_electrical_safety",
+        "autoparts_nonconform_safety",
+        "border_conditional_breach"
+      ]
+    },
+    {
+      "id": "cat_prices_invoices",
+      "icon": "🧾",
+      "title": "إشهار الأسعار، الفوترة والممارسات التجارية (ق 04-02)",
+      "desc": "عدم الإشهار، عدم الفوترة، الأسعار غير الشرعية، الصولد دون رخصة، التدليس",
+      "violationIds": [
+        "price_display_missing_retail",
+        "tariff_display_missing_services",
+        "no_invoicing_wholesale",
+        "nonconform_invoice",
+        "illegal_regulated_prices",
+        "refusal_of_sale",
+        "conditional_tied_sale",
+        "unauthorized_sales_promotion_solde",
+        "fraudulent_commercial_practices_fake_invoices",
+        "misleading_advertising_unfair",
+        "abusive_contract_clauses"
+      ]
+    },
+    {
+      "id": "cat_register_duty",
+      "icon": "🏛️",
+      "title": "السجل التجاري، النشاط المقنن والمداومة (ق 04-08)",
+      "desc": "انعدام السجل التجاري، النشاط المقنن دون رخصة (م25)، المداومة، ومعارضة الرقابة",
+      "violationIds": [
+        "no_commercial_register_fixed",
+        "no_commercial_register_mobile",
+        "activity_not_in_register",
+        "regulated_activity_no_license",
+        "register_not_modified_no_legal_pub",
+        "holiday_duty_breach",
+        "post_holiday_non_resumption",
+        "obstruction_of_control_agents"
+      ]
+    },
+    {
+      "id": "cat_speculation",
+      "icon": "🚨",
+      "title": "المضاربة غير المشروعة (ق 21-15 — متابعة وجوبية)",
+      "desc": "تخزين وإخفاء السلع الأساسية والمدعمة، وترويج الأخبار الكاذبة — غير قابلة للصلح",
+      "violationIds": [
+        "speculation_basic_goods_hoarding",
+        "speculation_general_goods_hoarding",
+        "speculation_false_news_market_disruption",
+        "speculation_crisis_organized_group"
+      ]
+    },
+    {
+      "id": "cat_ecommerce_warranty",
+      "icon": "💻",
+      "title": "التجارة الإلكترونية، الضمان وحق العدول (ق 18-05 و09-03)",
+      "desc": "المتاجر الإلكترونية، الفاتورة الإلكترونية، السلع المحظورة، الضمان وخدمة ما بعد البيع",
+      "violationIds": [
+        "ecom_no_register_or_dz_hosting",
+        "ecom_prohibited_goods_sale",
+        "ecom_missing_mandatory_info",
+        "ecom_no_invoice_or_return_refusal",
+        "warranty_refusal",
+        "after_sales_breach",
+        "withdrawal_right_refusal",
+        "autoparts_warranty_refusal",
+        "service_nonconform_quality_agency_school"
+      ]
+    }
+  ]
+}

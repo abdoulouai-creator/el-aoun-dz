@@ -1,11 +1,13 @@
 /**
- * js/db.js
- * إدارة قاعدة البيانات المحلية IndexedDB لتطبيق «العون الذكي»
- * التخزين 100% محلي على جهاز العون (المعاينات، الصور المضغوطة، قائمة انتظار الذكاء البصري، وقفل PIN).
+ * js/db.js — v2
+ * إدارة قاعدة البيانات المحلية IndexedDB لتطبيق «العون الذكي» (v2)
+ * - تخزين 100% محلي للمعاينات الرسمية، الصور المضغوطة، الإعدادات (أسماء الفرقة، نقطة التحليل).
+ * - قفل خصوصية محلي مشفر ببصمة SHA-256 عبر Web Crypto API مع خيار إعادة الضبط ومسح الأرشيف.
+ * - تصدير واستعادة النسخ الاحتياطية بصيغة JSON (مع خيار تضمين أو استثناء الصور).
  */
 
 export const DB_NAME = 'ElAounDZ_DB';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 let dbPromise = null;
 
@@ -49,6 +51,15 @@ function reqPromise(req) {
   });
 }
 
+export function generateInspectionNumber() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const rand = String(Math.floor(1000 + Math.random() * 9000));
+  return `DZ-${y}${m}${d}-${rand}`;
+}
+
 /* ==================== Inspections ==================== */
 
 export async function saveInspection(record) {
@@ -56,9 +67,14 @@ export async function saveInspection(record) {
   const tx = db.transaction('inspections', 'readwrite');
   const item = {
     id: record.id || `insp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    inspectionNumber: String(record.inspectionNumber || generateInspectionNumber()).trim(),
     shopName: String(record.shopName || '').trim(),
     activity: String(record.activity || '').trim(),
+    rcNumber: String(record.rcNumber || '').trim(),
+    nifNumber: String(record.nifNumber || '').trim(),
+    managerName: String(record.managerName || '').trim(),
     address: String(record.address || '').trim(),
+    teamMembers: String(record.teamMembers || '').trim(),
     inspectorNote: String(record.inspectorNote || '').trim(),
     measureTaken: String(record.measureTaken || '').trim(),
     violationIds: Array.isArray(record.violationIds) ? record.violationIds : [],
@@ -98,7 +114,7 @@ export async function savePhoto(photoObj) {
     height: photoObj.height || 0,
     capturedAt: photoObj.capturedAt || new Date().toISOString(),
     createdAt: photoObj.createdAt || new Date().toISOString(),
-    aiStatus: photoObj.aiStatus || 'offline_queued', // 'offline_queued' | 'analyzed' | 'none'
+    aiStatus: photoObj.aiStatus || 'offline_queued',
     aiResult: photoObj.aiResult || null
   };
   tx.objectStore('photos').put(item);
@@ -139,7 +155,7 @@ export async function deletePhoto(id) {
   await txDone(tx);
 }
 
-/* ==================== Settings & PIN Lock ==================== */
+/* ==================== Settings & SHA-256 PIN Lock ==================== */
 
 export async function getSetting(key, fallback = null) {
   try {
@@ -161,7 +177,7 @@ export async function setSetting(key, value) {
 
 export async function hashPin(pin) {
   const clean = String(pin || '').trim();
-  const salted = `el-aoun-dz-pin-v1:${clean}`;
+  const salted = `el-aoun-dz-pin-sha256-v2:${clean}`;
   if (window.crypto && window.crypto.subtle) {
     const data = new TextEncoder().encode(salted);
     const hashBuf = await window.crypto.subtle.digest('SHA-256', data);
@@ -169,13 +185,7 @@ export async function hashPin(pin) {
       .map((b) => b.toString(16).padStart(2, '0'))
       .join('');
   }
-  // Fallback deterministic hash for non-HTTPS local testing
-  let h = 2166136261;
-  for (let i = 0; i < salted.length; i++) {
-    h ^= salted.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return `fnv_${(h >>> 0).toString(16)}`;
+  throw new Error('المتصفح لا يدعم Web Crypto API (SHA-256) في هذا السياق.');
 }
 
 export async function isPinEnabled() {
@@ -200,5 +210,83 @@ export async function verifyPinCode(pin4Digits) {
   const stored = await getSetting('pinHash', null);
   if (!stored) return true;
   const candidate = await hashPin(pin4Digits);
-  return candidate === stored;
+  // Support legacy v1 hash migration if user set PIN in v1
+  if (candidate === stored) return true;
+  if (window.crypto && window.crypto.subtle) {
+    const legacySalted = `el-aoun-dz-pin-v1:${String(pin4Digits || '').trim()}`;
+    const legacyBuf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(legacySalted));
+    const legacyHex = Array.from(new Uint8Array(legacyBuf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    if (legacyHex === stored) {
+      await setSetting('pinHash', candidate); // upgrade to v2 hash transparently
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * إعادة ضبط القفل عند نسيان الرمز مع مسح الأرشيف المحلي بالكامل حفاظاً على الخصوصية
+ */
+export async function resetPinAndWipeArchive() {
+  const db = await openDB();
+  const tx = db.transaction(['inspections', 'photos', 'settings'], 'readwrite');
+  tx.objectStore('inspections').clear();
+  tx.objectStore('photos').clear();
+  tx.objectStore('settings').put({ key: 'pinHash', value: null });
+  await txDone(tx);
+  return true;
+}
+
+/* ==================== JSON Backup & Restore ==================== */
+
+export async function exportBackupJSON({ includePhotos = false } = {}) {
+  const inspections = await getAllInspections();
+  const photos = includePhotos ? await getAllPhotos() : [];
+  const defaultTeamMembers = await getSetting('defaultTeamMembers', '');
+  return {
+    app: 'el-aoun-dz',
+    schemaVersion: 2,
+    exportedAt: new Date().toISOString(),
+    includesPhotos: Boolean(includePhotos),
+    defaultTeamMembers,
+    inspections,
+    photos
+  };
+}
+
+export async function importBackupJSON(payload) {
+  if (!payload || payload.app !== 'el-aoun-dz' || !Array.isArray(payload.inspections)) {
+    throw new Error('ملف النسخة الاحتياطية غير صالح أو لا يخص تطبيق «العون الذكي».');
+  }
+  const db = await openDB();
+  const tx = db.transaction(['inspections', 'photos', 'settings'], 'readwrite');
+  const inspStore = tx.objectStore('inspections');
+  const photoStore = tx.objectStore('photos');
+
+  let importedInspections = 0;
+  for (const row of payload.inspections) {
+    if (row && row.id) {
+      inspStore.put(row);
+      importedInspections++;
+    }
+  }
+
+  let importedPhotos = 0;
+  if (Array.isArray(payload.photos)) {
+    for (const p of payload.photos) {
+      if (p && p.id && p.dataUrl) {
+        photoStore.put(p);
+        importedPhotos++;
+      }
+    }
+  }
+
+  if (typeof payload.defaultTeamMembers === 'string' && payload.defaultTeamMembers.trim()) {
+    tx.objectStore('settings').put({ key: 'defaultTeamMembers', value: payload.defaultTeamMembers.trim() });
+  }
+
+  await txDone(tx);
+  return { importedInspections, importedPhotos };
 }
